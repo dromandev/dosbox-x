@@ -4,6 +4,8 @@ Fork of [DOSBox-X](https://github.com/joncampbell123/dosbox-x) with changes by *
 
 The changes are in the `retrosystem` branch, on top of the `dosbox-x-v2026.12.01` tag. They have not been submitted to DOSBox-X. [See them all](https://github.com/dromandev/dosbox-x/compare/dosbox-x-v2026.12.01...retrosystem).
 
+**This code was made with the help of AI.** The [DOSBox-X AI policy](https://github.com/joncampbell123/dosbox-x/blob/master/CODE_OF_CONDUCT.md) doesn't accept AI-generated code outside its `main-ai` branch, so please don't submit it to the main branch.
+
 *En español: [más abajo](#en-español).*
 
 ## What changes
@@ -49,6 +51,8 @@ Licence: GPL 2 or later, like DOSBox-X (`COPYING`).
 ## En español
 
 Fork de DOSBox-X con los cambios de **DROMAN** para RetroSystem. No es la versión oficial ni se ha propuesto a sus autores.
+
+**Este código se ha hecho con ayuda de IA.** La norma de DOSBox-X no admite código generado con IA fuera de su rama `main-ai`, así que no lo mandes a la rama principal.
 
 Monta una disquetera de PC de verdad, conectada con una Greaseweazle, como si fuera una imagen: `IMGMOUNT A greaseweazle:COM8 -t floppy`. Lee y graba en doble y alta densidad, comprueba cada pista que graba, respeta la pestaña de protección y detecta el cambio de disco. También arranca el DOS del disquete con `BOOT A:`.
 
