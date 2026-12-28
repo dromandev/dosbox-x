@@ -48,6 +48,7 @@ class DriveManager {
 public:
 	static void AppendDisk(int drive, DOS_Drive* disk);
 	static void ChangeDisk(int drive, DOS_Drive* disk);
+	static bool HasOpenFiles(int drive);
 	static void ClearDrive(int drive);
 	static void InitializeDrive(int drive);
 	static int UnmountDrive(int drive);

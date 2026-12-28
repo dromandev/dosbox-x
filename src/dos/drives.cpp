@@ -339,6 +339,13 @@ void DriveManager::AppendDisk(int drive, DOS_Drive* disk) {
 	driveInfos[drive].disks.push_back(disk);
 }
 
+bool DriveManager::HasOpenFiles(int drive) {
+    if (dos_kernel_disabled) return false; /* there is no file table */
+    for (unsigned int i=0;i < DOS_FILES;i++)
+        if (Files[i] && Files[i]->IsOpen() && Files[i]->GetDrive() == drive) return true;
+    return false;
+}
+
 void DriveManager::ChangeDisk(int drive, DOS_Drive* disk) {
     DriveInfo& driveInfo = driveInfos[drive];
     if (Drives[drive]==NULL||disk==NULL||!driveInfo.disks.size()) return;
@@ -388,7 +395,8 @@ void DriveManager::ChangeDisk(int drive, DOS_Drive* disk) {
             dos.dta(save_dta);
         }
     }
-    if (old) old->UnMount();
+    /* RetroSystem: with files still open on the old disk, their drive has to stay: see src/ints/retro_floppy.cpp */
+    if (old && !DriveManager::HasOpenFiles(drive)) old->UnMount();
 }
 
 void DriveManager::ClearDrive(int drive) {

@@ -5939,8 +5939,13 @@ bool gfx_in_mapper = false;
 #endif
 
 
+void RetroFloppy_Poll(void); /* RetroSystem: src/ints/retro_floppy.cpp */
+
 void GFX_Events() {
     CheckMapperKeyboardLayout();
+#if defined(WIN32) && !defined(HX_DOS)
+    RetroFloppy_Poll();
+#endif
 #if defined(C_SDL2) /* SDL 2.x---------------------------------- */
     //Don't poll too often. This can be heavy on the OS, especially Macs.
     //In idle mode 3000-4000 polls are done per second without this check.
