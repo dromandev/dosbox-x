@@ -487,6 +487,7 @@ private:
 		if (bytes.empty()) return "track does not fit";
 		auto rate = highDensity ? RATE_HD : RATE_DD;
 		auto flux = encodeTrack(bytes, device->firmware().sampleFrequency, highDensity ? 2 * WRITE_PAD : WRITE_PAD, rate);
+		if (highDensity) flux = precompensate(flux, device->firmware().sampleFrequency, rate);
 		auto ticks = uint32_t(device->firmware().sampleFrequency / 5 * FAST_READ_REVOLUTIONS);
 		for (int attempt = 1; attempt <= WRITE_ATTEMPTS; ++attempt) {
 			device->seek(track / 2, track % 2);

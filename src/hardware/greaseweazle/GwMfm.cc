@@ -226,4 +226,24 @@ std::vector<uint32_t> encodeTrack(std::span<const uint8_t> data, uint32_t sample
 	return intervals;
 }
 
+std::vector<uint32_t> precompensate(const std::vector<uint32_t>& intervals, uint32_t sampleFrequency, MfmRate rate)
+{
+	const double cell = rate.cellSeconds * sampleFrequency;
+	const auto move = int64_t(std::llround(PRECOMPENSATION_SECONDS * sampleFrequency));
+	std::vector<uint32_t> result;
+	result.reserve(intervals.size());
+	int64_t before = 0; // lo que se ha movido el cambio anterior
+	for (size_t i = 0; i < intervals.size(); ++i) {
+		int64_t now = 0;
+		// Los de menos de dos celdas no son MFM: el primero de la pista puede ser cero.
+		if (i + 1 < intervals.size() && intervals[i] > 1.5 * cell && intervals[i + 1] > 1.5 * cell) {
+			double difference = double(intervals[i + 1]) - double(intervals[i]);
+			now = difference > cell / 2 ? -move : difference < -cell / 2 ? move : 0;
+		}
+		result.push_back(uint32_t(int64_t(intervals[i]) + now - before));
+		before = now;
+	}
+	return result;
+}
+
 } // namespace retro::gw
