@@ -3,6 +3,7 @@
  *  DOSBox-X pide sectores; la caché de pistas, la lectura por adelantado y la grabación
  *  comprobada están en src/hardware/greaseweazle/gw_floppy.cpp.
  *  Parte de RetroSystem. GPL 2 o posterior, como DOSBox-X.
+ *  Copyright (C) 2026 DROMAN
  */
 
 #include "dosbox.h"

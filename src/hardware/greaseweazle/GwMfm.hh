@@ -1,4 +1,5 @@
 // GwMfm.hh
+// Copyright (C) 2026 DROMAN. GPL 2 or later, like DOSBox-X.
 // Paso de flujo magnético a bytes MFM y al revés, para discos DD (MSX, CPC, Spectrum +3) y HD (PC).
 // Compartido con el parche de openMSX de RetroSystem. No depende de ningún emulador.
 

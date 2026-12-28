@@ -1,6 +1,7 @@
 /*
  *  Disquetera de verdad con una Greaseweazle: IMGMOUNT A greaseweazle:COM8 -t floppy
  *  Parte de RetroSystem. GPL 2 o posterior, como DOSBox-X.
+ *  Copyright (C) 2026 DROMAN
  */
 
 #ifndef DOSBOX_IMAGEDISK_GREASEWEAZLE_H

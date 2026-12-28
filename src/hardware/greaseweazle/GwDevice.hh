@@ -1,4 +1,5 @@
 // GwDevice.hh
+// Copyright (C) 2026 DROMAN. GPL 2 or later, like DOSBox-X.
 // Comandos básicos del protocolo USB de la Greaseweazle.
 // Referencia: greaseweazle/src/greaseweazle/usb.py (Keir Fraser, dominio público).
 

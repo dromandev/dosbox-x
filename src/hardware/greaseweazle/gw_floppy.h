@@ -1,4 +1,5 @@
 // gw_floppy.h
+// Copyright (C) 2026 DROMAN. GPL 2 or later, like DOSBox-X.
 // Una disquetera de PC de verdad, conectada con una Greaseweazle, vista sector a sector.
 // No incluye nada de Windows ni de DOSBox-X: lo usa imagedisk_greaseweazle.cpp.
 // Parte de RetroSystem. GPL 2 o posterior, como DOSBox-X.

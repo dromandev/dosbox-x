@@ -1,4 +1,5 @@
 // gw_floppy.cpp
+// Copyright (C) 2026 DROMAN. GPL 2 or later, like DOSBox-X.
 // La disquetera de PC con la Greaseweazle. DOSBox-X pide sectores; aquí se lee la pista
 // entera la primera vez que se pide uno suyo, y mientras se usa el disco, un hilo lee el
 // resto por adelantado. Lo que se graba cambia su pista en la caché y, cuando lleva

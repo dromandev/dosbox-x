@@ -1,4 +1,5 @@
 // GwDevice.cc
+// Copyright (C) 2026 DROMAN. GPL 2 or later, like DOSBox-X.
 
 #include "GwDevice.hh"
 

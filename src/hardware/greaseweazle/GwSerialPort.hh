@@ -1,4 +1,5 @@
 // GwSerialPort.hh
+// Copyright (C) 2026 DROMAN. GPL 2 or later, like DOSBox-X.
 // Puerto serie mínimo para hablar con la Greaseweazle.
 // Funciona en Windows ("COM8") y en Linux ("/dev/ttyACM0").
 
