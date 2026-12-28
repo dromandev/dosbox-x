@@ -348,7 +348,7 @@ void DriveManager::ChangeDisk(int drive, DOS_Drive* disk) {
     if (cdrom) IDE_CDROM_Detach_Ret(index,slave,drive);
     strcpy(disk->curdir,driveInfo.disks[driveInfo.currentDisk]->curdir);
     disk->Activate();
-    if (!dos_kernel_disabled) disk->UpdateDPB(currentDrive);
+    if (!dos_kernel_disabled) disk->UpdateDPB(drive); /* RetroSystem: it was currentDrive, the last one mounted */
     else if (cdrom) cdrom->loadImage();
     driveInfo.disks[driveInfo.currentDisk] = disk;
     fatDrive *old = dynamic_cast<fatDrive*>(Drives[drive]);
