@@ -104,7 +104,8 @@ class imageDisk {
 			ID_EMPTY_DRIVE,
 			ID_INT13,
 			ID_MSDOSBLOCKDEV,
-			ID_TELEDISK
+			ID_TELEDISK,
+			ID_GREASEWEAZLE
 		};
 
 		virtual Int13Status Read_Sector(uint32_t head,uint32_t cylinder,uint32_t sector,void * data,unsigned int req_sector_size=0);

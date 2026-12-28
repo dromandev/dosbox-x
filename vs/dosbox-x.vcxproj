@@ -1620,6 +1620,26 @@ for /d %%i in ("$(SolutionDir)\..\contrib\translations\*") do copy "%%i\*.lng" "
     <ClCompile Include="..\src\ints\bios_int13.cpp" />
     <ClCompile Include="..\src\ints\imagedisk_d88.cpp" />
     <ClCompile Include="..\src\ints\imagedisk_emptydrive.cpp" />
+    <ClCompile Include="..\src\ints\imagedisk_greaseweazle.cpp">
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="..\src\hardware\greaseweazle\gw_floppy.cpp">
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="..\src\hardware\greaseweazle\GwDevice.cc">
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="..\src\hardware\greaseweazle\GwMfm.cc">
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="..\src\hardware\greaseweazle\GwSerialPort.cc">
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="..\src\ints\imagedisk_int13.cpp" />
     <ClCompile Include="..\src\ints\imagedisk_msdosblockdev.cpp" />
     <ClCompile Include="..\src\ints\imagedisk_nfd.cpp" />

@@ -48,6 +48,7 @@
 #include "imagedisk_d88.h"
 #include "imagedisk_eltorito.h"
 #include "imagedisk_emptydrive.h"
+#include "imagedisk_greaseweazle.h"
 #include "imagedisk_int13.h"
 #include "imagedisk_nfd.h"
 #include "imagedisk_teledisk.h"
@@ -6424,6 +6425,11 @@ class IMGMOUNT : public Program {
 					paths.push_back(commandLine);
 					continue;
 				}
+				if (!imageDiskGreaseweazle::PortFromName(commandLine.c_str()).empty()) {
+					/* RetroSystem: greaseweazle:COM8 es una disquetera, no un archivo */
+					paths.push_back(commandLine);
+					continue;
+				}
 #if defined (WIN32) || defined(OS2)
 				// Windows: Workaround for LaunchBox
 				if (commandLine.size()>4 && commandLine[0]=='\'' && toupper(commandLine[1])>='A' && toupper(commandLine[1])<='Z' && commandLine[2]==':' && (commandLine[3]=='/' || commandLine[3]=='\\') && commandLine.back()=='\'')
@@ -6914,6 +6920,16 @@ class IMGMOUNT : public Program {
 				if (paths[i] == "empty") {
 					errorMessage = "empty file not supported for drive letter mount\n";
 				}
+				else if (!imageDiskGreaseweazle::PortFromName(paths[i].c_str()).empty()) {
+					// RetroSystem: una disquetera de verdad con la Greaseweazle
+					try {
+						newImage = new imageDiskGreaseweazle(imageDiskGreaseweazle::PortFromName(paths[i].c_str()));
+					} catch (const std::exception &e) {
+						static std::string gwError;
+						gwError = std::string("Greaseweazle: ") + e.what() + "\n";
+						errorMessage = gwError.c_str();
+					}
+				}
 				else if (imgsizedetect) {
 					bool skipDetectGeometry = false;
 					sizes[0] = 0;
@@ -7036,8 +7052,8 @@ class IMGMOUNT : public Program {
 						newDrive = new fatDrive(newImage, options);
 						strcpy(newDrive->info, "fatDrive ");
 						strcat(newDrive->info, ro ? paths[i].c_str() + 1 : paths[i].c_str());
-						LOG_MSG("IMGMOUNT: qcow2 image mounted (experimental)");
-						LOG_MSG("IMGMOUNT: qcow2 SS,S,H,C: %u,%u,%u,%u",
+						if (newImage->class_id != imageDisk::ID_GREASEWEAZLE) LOG_MSG("IMGMOUNT: qcow2 image mounted (experimental)");
+						LOG_MSG("IMGMOUNT: SS,S,H,C: %u,%u,%u,%u",
 							(uint32_t)newImage->sector_size, (uint32_t)newImage->sectors, (uint32_t)newImage->heads, (uint32_t)newImage->cylinders);
 						newImage = NULL;
 					}
@@ -7694,6 +7710,14 @@ class IMGMOUNT : public Program {
 			sizes[2] = sizesOriginal[2];
 			sizes[3] = sizesOriginal[3];
 
+			if (!imageDiskGreaseweazle::PortFromName(fileName).empty()) {
+				try {
+					return new imageDiskGreaseweazle(imageDiskGreaseweazle::PortFromName(fileName));
+				} catch (const std::exception &e) {
+					if (!qmount) WriteOut("Greaseweazle: %s\n", e.what());
+					return NULL;
+				}
+			}
 			if (!strcmp(fileName,"empty")) {
 				imageDiskEmptyDrive *emd = new imageDiskEmptyDrive();
 				if (sizes[0] != 0 && sizes[1] != 0 && sizes[2] != 0 && sizes[3] != 0) {
