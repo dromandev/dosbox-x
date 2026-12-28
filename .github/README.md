@@ -1,0 +1,55 @@
+# DOSBox-X with real floppy drives (Greaseweazle)
+
+Fork of [DOSBox-X](https://github.com/joncampbell123/dosbox-x) with changes by **DROMAN** for RetroSystem, a desktop application for classic computers. This is not the official version: for the usual emulator, go to the [original repository](https://github.com/joncampbell123/dosbox-x).
+
+The changes are in the `retrosystem` branch, on top of the `dosbox-x-v2026.12.01` tag. They have not been submitted to DOSBox-X. [See them all](https://github.com/dromandev/dosbox-x/compare/dosbox-x-v2026.12.01...retrosystem).
+
+*En español: [más abajo](#en-español).*
+
+## What changes
+
+A real PC floppy drive, connected with a Greaseweazle, can be mounted like any disk image:
+
+```
+IMGMOUNT A greaseweazle:COM8 -t floppy
+BOOT A:
+```
+
+`-fs none` also works, for disks without a FAT file system. It's used by the DOSBox-X DOS, by BOOT and by INT 13h.
+
+- **Reading**: the first time that a sector is needed its whole track is read, without waiting for the index. While the disk is in use, a thread reads the other tracks ahead. If nothing is found with the density of the disk, the other one is tried.
+- **Geometry**: from the boot sector (BPB) if it agrees with track 0. Otherwise from track 0, with 80 cylinders and two sides.
+- **Writing**: a changed track is saved after 300 ms without more changes and read again to check it, up to three attempts. The write protect tab is respected. High density tracks are written with 100 ns of precompensation.
+- **Disk changes**: the cache is emptied, and DOS and the BIOS see the change.
+- **Motor**: on when the disk is used, off 2 s later.
+- `RETRO_GW_TRACE=file` logs every operation with its time.
+
+New files: `src/ints/imagedisk_greaseweazle.cpp` (the `imageDiskGreaseweazle` class) and `src/hardware/greaseweazle/`. It's connected in `src/dos/dos_programs.cpp`.
+
+## Building
+
+Only the Visual Studio project has been updated: `vs/dosbox-x.sln`, configuration `Release SDL2`, `x64`. The Greaseweazle files are compiled as C++20 and the rest of DOSBox-X as before. With Visual Studio 2026 add `-p:PlatformToolset=v145`.
+
+**The autotools and MinGW builds don't include the new files yet**, so they won't link.
+
+## What has been tested
+
+Only on Windows (x64). On real disks: starting DOS from a disk, reading, and filling a high density disk from its own DOS.
+
+Not tested: Linux and macOS.
+
+## Credits and licence
+
+- **DOSBox-X**: Jonathan Campbell and the authors of DOSBox-X and DOSBox.
+- **Changes in the `retrosystem` branch**: DROMAN, 2026.
+- **Greaseweazle**, by Keir Fraser: the board, and its host tools (public domain) as the reference for the protocol. [Code](https://github.com/keirf/greaseweazle).
+
+Licence: GPL 2 or later, like DOSBox-X (`COPYING`).
+
+## En español
+
+Fork de DOSBox-X con los cambios de **DROMAN** para RetroSystem. No es la versión oficial ni se ha propuesto a sus autores.
+
+Monta una disquetera de PC de verdad, conectada con una Greaseweazle, como si fuera una imagen: `IMGMOUNT A greaseweazle:COM8 -t floppy`. Lee y graba en doble y alta densidad, comprueba cada pista que graba, respeta la pestaña de protección y detecta el cambio de disco. También arranca el DOS del disquete con `BOOT A:`.
+
+Se compila solo con el proyecto de Visual Studio (`Release SDL2`, `x64`) y se ha probado solo en Windows.
