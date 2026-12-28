@@ -26,7 +26,15 @@ BOOT A:
 - **Motor**: on when the disk is used, off 2 s later.
 - `RETRO_GW_TRACE=file` logs every operation with its time.
 
-New files: `src/ints/imagedisk_greaseweazle.cpp` (the `imageDiskGreaseweazle` class) and `src/hardware/greaseweazle/`. It's connected in `src/dos/dos_programs.cpp`.
+### Changing the floppy while the PC is running
+
+Another program can change the disk in A: without a restart. DOSBox-X can only rotate between images that were mounted together, or ask for another one with a dialog. RetroSystem asks a message-only window, class `RetroSystemFloppy`: the path of the image with `WM_COPYDATA` (`dwData` is `0x52464431`), and then the result with `WM_APP` (1, pending; 2, done; 3, not possible). Only on Windows.
+
+- In the DOSBox-X DOS it uses `DriveManager::ChangeDisk`, or `IMGMOUNT` if A: was empty. With another system started by BOOT it changes the BIOS disk and raises the disk change signal of INT 13h.
+- If a program has files open on the disk that goes out, its drive is kept until they are closed, and the same one comes back if that disk is inserted again.
+- Fixed: `DriveManager::ChangeDisk` updated the DPB of the last drive mounted instead of the one that changes.
+
+New files: `src/ints/retro_floppy.cpp` (the floppy change), `src/ints/imagedisk_greaseweazle.cpp` (the `imageDiskGreaseweazle` class) and `src/hardware/greaseweazle/`. They're connected in `src/dos/dos_programs.cpp`, `src/dos/drives.cpp` and `src/gui/sdlmain.cpp`.
 
 ## Building
 
@@ -38,7 +46,9 @@ Only the Visual Studio project has been updated: `vs/dosbox-x.sln`, configuratio
 
 Only on Windows (x64). On real disks: starting DOS from a disk, reading, and filling a high density disk from its own DOS.
 
-Not tested: Linux and macOS.
+The floppy change, with disk images: in the DOSBox-X DOS, and with a small test system started by BOOT.
+
+Not tested: the floppy change with a real MS-DOS or FreeDOS started by BOOT, Linux and macOS.
 
 ## Credits and licence
 
@@ -55,5 +65,7 @@ Fork de DOSBox-X con los cambios de **DROMAN** para RetroSystem. No es la versi�
 **Este código se ha hecho con ayuda de IA.** La norma de DOSBox-X no admite código generado con IA fuera de su rama `main-ai`, así que no lo mandes a la rama principal.
 
 Monta una disquetera de PC de verdad, conectada con una Greaseweazle, como si fuera una imagen: `IMGMOUNT A greaseweazle:COM8 -t floppy`. Lee y graba en doble y alta densidad, comprueba cada pista que graba, respeta la pestaña de protección y detecta el cambio de disco. También arranca el DOS del disquete con `BOOT A:`.
+
+Además, otro programa puede cambiar el disquete de A: con el PC en marcha, sin reiniciar, por medio de una ventana de mensajes (`RetroSystemFloppy`). Funciona en el DOS de DOSBox-X y con otro sistema arrancado con BOOT, aunque no se ha probado con un MS-DOS de verdad. De paso, corrige `DriveManager::ChangeDisk`, que ponía los datos del disco nuevo en la unidad equivocada.
 
 Se compila solo con el proyecto de Visual Studio (`Release SDL2`, `x64`) y se ha probado solo en Windows.
